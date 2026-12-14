@@ -8,11 +8,6 @@ document.addEventListener("DOMContentLoaded", () => {
     searchBtn.addEventListener("click", getLocation);
 })
 function getLocation() {
-    function delay(ms) {
-        return new Promise(resolve => setTimeout(resolve, ms));
-    }
-
-    test();
     const location = document.querySelector(".location").value;
 
     if (location == "") {
