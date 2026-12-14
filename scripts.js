@@ -19,7 +19,7 @@ function getLocation() {
     }
 }
 async function getCoordinates(location) {
-    const url = `http://api.openweathermap.org/geo/1.0/direct?q=${location}&limit=5&appid=${APIkey}`;
+    const url = `https://api.openweathermap.org/geo/1.0/direct?q=${location}&limit=5&appid=${APIkey}`;
     const promise = await fetch(url);
     const data = await promise.json();
     const coordinates = {
