@@ -12,14 +12,6 @@ function getLocation() {
         return new Promise(resolve => setTimeout(resolve, ms));
     }
 
-    async function test() {
-        console.log("Start");
-
-        await delay(5000);
-
-        console.log("Executed after 3 seconds");
-    }
-
     test();
     const location = document.querySelector(".location").value;
 
