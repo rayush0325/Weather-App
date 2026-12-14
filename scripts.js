@@ -1,13 +1,26 @@
 const APIkey = "4e0b7e4f8b9dbd62f410a1ee372bd5e5";
 const units = {
-    "humidity":"%",
-    "wind":"km/h"
+    "humidity": "%",
+    "wind": "km/h"
 }
 document.addEventListener("DOMContentLoaded", () => {
     const searchBtn = document.querySelector(".searchBtn");
     searchBtn.addEventListener("click", getLocation);
 })
 function getLocation() {
+    function delay(ms) {
+        return new Promise(resolve => setTimeout(resolve, ms));
+    }
+
+    async function test() {
+        console.log("Start");
+
+        await delay(5000);
+
+        console.log("Executed after 3 seconds");
+    }
+
+    test();
     const location = document.querySelector(".location").value;
 
     if (location == "") {
@@ -59,35 +72,26 @@ async function getWeatherData(coordinates) {
 }
 
 async function showWeather(coordinates) {
-    
-        showSpinner(true);
-        const data = await getWeatherData(coordinates);
-        showSpinner(false);
 
-        const box = document.querySelector(".box");
-        let weather = document.querySelector(".weather");
-        if(weather == null){
-            weather = document.createElement("div");
-            weather.setAttribute("class", "weather");
-            box.appendChild(weather);
-        }
-        setImage(weather, data);
-        setDetails(weather, data);
+    showSpinner(true);
+    const data = await getWeatherData(coordinates);
+    showSpinner(false);
 
-    
-
-
-
-
-
-    // const weatherElements = document.querySelector(".weather");
+    const box = document.querySelector(".box");
+    let weather = document.querySelector(".weather");
+    if (weather == null) {
+        weather = document.createElement("div");
+        weather.setAttribute("class", "weather");
+        box.appendChild(weather);
+    }
+    setImage(weather, data);
+    setDetails(weather, data);
 
 }
 function showSpinner(flag) {
     const box = document.querySelector(".box");
-    const img = document.createElement("img");
-    img.setAttribute("class","loading");
-    img.setAttribute("src","./assets/loading.gif");
+    const img = document.createElement("div");
+    img.setAttribute("class", "loader");
     if (flag) {
         box.removeChild(box.lastElementChild);
         box.appendChild(img);
